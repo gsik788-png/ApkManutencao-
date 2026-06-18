@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GM Manutenção Viária · Mockup Grade 6x2</title>
+    <!-- Fonte sans-serif clara -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f2f5;  /* fundo neutro */
+            font-family: 'Inter', -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        /* container da grade – 2 linhas x 6 colunas */
+        .grid-container {
+            max-width: 1320px;
+            width: 100%;
+            background: #e9ecf0;  /* fundo neutro suave */
+            border-radius: 40px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1.25rem;
+            justify-content: center;
+        }
+
+        /* cada card simula um smartphone */
+        .phone-mock {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04), 0 2px 6px rgba(0,0,0,0.02);
+            padding: 16px 12px 12px;
+            transition: transform 0.1s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255,255,255,0.5);
+            backdrop-filter: blur(2px);
+        }
+
+        .phone-mock:hover {
+            transform: scale(1.01);
+        }
+
+        /* cabeçalho consistente (presente em todas as telas) */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .app-header .title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #0b2b4a;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            background: #eef4ff;
+            padding: 2px 10px 2px 8px;
+            border-radius: 30px;
+            line-height: 1.6;
+        }
+
+        .app-header .badge-azul {
+            background: #1e5f8e;
+            color: white;
+            font-size: 8px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 40px;
+        }
+
+        /* ícone genérico de header (placeholder) */
+        .header-icons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .header-icons span {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            background: #d9e1ec;
+            border-radius: 30px;
+            opacity: 0.6;
+        }
+
+        /* conteúdo das telas – cada tela usa estilos específicos */
+        .screen-content {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        /* tipografia clara */
+        .text-small {
+            font-size: 10px;
+            font-weight: 500;
+            color: #1d2c41;
+            letter-spacing: 0.2px;
+        }
+
+        .text-large {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0a1e2f;
+        }
+
+        .text-muted {
+            color: #5b6f84;
+            font-weight: 400;
+        }
+
+        /* botões e elementos padrão */
+        .btn-primary {
+            background: #1a5e9c;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 8px 0;
+            font-weight: 600;
+            font-size: 11px;
+            text-align: center;
+            width: 100%;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-yellow {
+            background: #f5b342;
+            color: #1f2a3a;
+        }
+
+        .btn-green {
+            background: #2b7a4b;
+            color: white;
+        }
+
+        .btn-purple {
+            background: #6f4f9c;
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #1a5e9c;
+            color: #1a5e9c;
+        }
+
+        .badge-count {
+            background: #f5b342;
+            color: #1f2a3a;
+            font-weight: 700;
+            padding: 0 6px;
+            border-radius: 40px;
+            font-size: 9px;
+            display: inline-block;
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .col {
+            flex: 1;
+        }
+
+        /* cards internos */
+        .card-material {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 10px 10px;
+            border: 1px solid #e4eaf0;
+        }
+
+        .progress-bar {
+            height: 5px;
+            background: #e0e6ed;
+            border-radius: 30px;
+            margin-top: 5px;
+        }
+
+        .progress-fill {
+            height: 5px;
+            background: #2b7a4b;
+            border-radius: 30px;
+            width: 70%;
+        }
+
+        /* grid de fotos */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+        }
+
+        .photo-thumb {
+            background: #dbe1e9;
+            aspect-ratio: 1/1;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7px;
+            color: #2f4057;
+            font-weight: 600;
+        }
+
+        .tag {
+            background: #1f4770;
+            color: white;
+            font-size: 7px;
+            padding: 2px 8px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+
+        .tag-yellow {
+            background: #f5b342;
+            color: #1f2a3a;
+        }
+
+        /* espaçamentos e ajustes */
+        .mt-1 { margin-top: 6px; }
+        .mb-1 { margin-bottom: 6px; }
+        .gap-1 { gap: 6px; }
+        .flex { display: flex; align-items: center; }
+        .flex-between { display: flex; justify-content: space-between; align-items: center; }
+        .w-100 { width: 100%; }
+
+        /* responsivo: mantém grade até 900px */
+        @media (max-width: 1024px) {
+            .grid { grid-template-columns: repeat(4, 1fr); }
+        }
+        @media (max-width: 700px) {
+            .grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 480px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+
+        /* Labels de tela (pequeno número) */
+        .screen-label {
+            font-size: 8px;
+            font-weight: 600;
+            color: #6b7f96;
+            margin-top: 6px;
+            text-align: center;
+            letter-spacing: 0.2px;
+            border-top: 1px dashed #d7dfe8;
+            padding-top: 6px;
+        }
+
+        /* ícones simulados */
+        .icon-placeholder {
+            width: 20px;
+            height: 20px;
+            background: #d1dbe8;
+            border-radius: 8px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-container">
+        <div class="grid">
+            <!-- ========== TELA 1: Menu Principal (Dashboard) ========== -->
+            <div class="phone-mock">
+                <div class="app-header">
+                    <span class="title">🚧 GM MANUTENÇÃO</span>
+                    <span class="badge-azul">v2</span>
+                </div>
+                <div class="screen-content">
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                            <div class="btn-primary btn-yellow" style="padding: 12px 0; font-size: 12px;">NOVO SERVIÇO</div>
+                            <div class="btn-primary" style="padding: 12px 0; font-size: 12px;">SERVIÇOS SALVOS</div>
+                            <div class="btn-primary btn-green" style="padding: 12px 0; font-size: 12px;">ESTOQUE</div>
+                            <div class="btn-primary btn-purple" style="padding: 12px 0; font-size: 12px;">GERAR RELATÓRIO</div>
+                        </div>
+                        <div class="btn-primary btn-outline" style="padding: 10px 0; font-size: 11px; background: #f2f6fc;">⚙️ CONFIGURAÇÕES</div>
+                        <div style="background: #f2f7fd; border-radius: 30px; padding: 4px 10px; text-align: center; font-size: 9px; color: #1a3d5e;">📊 resumo: 3 serviços ativos</div>
+                    </div>
+                </div>
+                <div class="screen-label">1 · Menu</div>
+            </div>
+
+            <!-- ========== TELA 2: Início de Serviço (Formulário) ========== -->
+            <div class="phone-mock">
+                <div class="app-header"><span class="title">📋 INÍCIO</span><span class="badge-azul">form</span></div>
+                <div class="screen-content">
+                    <div><span class="text-small">Rodovia</span><div style="background:#f2f6fc; border-radius:40px; padding:8px 12px; font-size:11px; margin-top:2px;">BR-101</div></div>
+                    <div><span class="text-small">Trecho</span><div style="background:#f2f6fc; border-radius:40px; padding:8px 12px; font-size:11px; margin-top:2px;">Km 120 - 135</div></div>
+                    <div><span class="text-small">KM Inicial</span><div style="background:#f2f6fc; border-radius:40px; padding:8px 12px; font-size:11px; margin-top:2px;">120</div></div>
+                    <div class="btn-primary" style="margin-top: 6px; padding: 12px 0;">INICIAR</div>
+                </div>
+                <div class="screen-label">2 · Início</div>
+            </div>
+
+            <!-- ========== TELA 3: Registro Rápido (Contagem) ========== -->
+            <div class="phone-mock">
+                <div class="app-header"><span class="title">🔢 CONTAGEM</span><span class="badge-azul">+</span></div>
+                <div class="screen-content">
+                    <div class="flex-between"><span class="text-small">Tachas</span> <span class="badge-count">24</span></div>
+                    <div class="row"><div class="btn-primary btn-yellow" style="flex:1;">+1</div><div class="btn-primary" style="flex:1;">+5</div><div class="btn-primary btn-green" style="flex:1;">+10</div></div>
+                    <div class="flex-between" style="margin-top:6px;"><span class="text-small">Tachões</span> <span class="badge-count">8</span></div>
+                    <div class="row"><div class="btn-primary btn-yellow" style="flex:1;">+1</div><div class="btn-primary" style="flex:1;">+5</div><div class="btn-primary btn-green" style="flex:1;">+10</div></div>
+                    <div style="background:#edf3fa; border-radius:40px; padding:6px; text-align:center; font-size:20px; font-weight:700; color:#0b2b4a;">TOTAL 32</div>
+                </div>
+                <div class="screen-label">3 · Contagem</div>
+            </div>
+
+            <!-- ========== TELA 4: Registro Rápido (Peso) ========== -->
+            <div class="phone-mock">
+                <div class="app-header"><span class="title">⚖️ PESO</span><span class="badge-azul">kg</span></div>
+                <div class="screen-content">
+                    <div class="flex-between"><span class="text-small">Cola (kg)</span> <span class="badge-count" style="background:#2b7a4b; color:white;">12.5</span></div>
+                    <div class="row"><div class="btn-primary btn-yellow" style="flex:1;">+0.5</div><div class="btn-primary" style="flex:1;">+1</div><div class="btn-primary btn-green" style="flex:1;">+5</div></div>
+                    <div class="flex-between" style="margin-top:6px;"><span class="text-small">Asfalto (kg)</span> <span class="badge-count" style="background:#2b7a4b; color:white;">45</span></div>
+                    <div class="row"><div class="btn-primary btn-yellow" style="flex:1;">+5</div><div class="btn-primary" style="flex:1;">+10</div><div class="btn-primary btn-green" style="flex:1;">+20</div></div>
+                    <div style="background:#edf3fa; border-radius:40px; padding:6px; text-align:center; font-size:20px; font-weight:700; color:#0b2b4a;">57.5 kg</div>
+                </div>
+                <div class="screen-label">4 · Peso</div>
+            </div>
+
+            <!-- ========== TELA 5: Registro de KM ========== -->
+            <div class="phone-mock">
+                <div class="app-header"><span class="title">📍 KM</span><span class="badge-azul">GPS</span></div>
+                <div class="screen-content">
+                    <div><span class="text-small">KM atual</span><div style="background:#f2f6fc; border-radius:40px; padding:8px 12px; font-size:14px; font-weight:600;">134,2</div></div>
+                    <div class="flex-between"><span class="text-small">🕒 14:32</span><span class="text-small">📍 -23.55, -46.63</span></div>
+                    <div class="btn-primary" style="padding: 10px 0;">SALVAR KM</div>
+                    <div style="background:#dff0f7; border-radius:30px; padding:4px; text-align:center; font-size:9px;">último: 132.8 (10min)</div>
+                </div>
+                <div class="screen-label">5 · KM</div>
+            </div>
+
+            <!-- ========== TELA 6: Fotos de Campo ========== -->
+            <div class="phone-mock">
+                <div class="app-header"><span class="title">📸 FOTOS</span><span class="badge-azul">campo</span></div>
+                <div class="screen-content">
+                    <div class="row" style="gap:4px;"><span class="tag">ANTES</span><span class="tag tag-yellow">DURANTE</span><span class="tag">DEPOIS</span></div>
+                    <div class="photo-grid">
+                        <div class="photo-thumb">📷</div><div class="photo-thumb">📷</div><div class="photo-thumb">📷</div>
+                        <div class="photo-thumb">📷</div><div class="photo-thumb">📷</div><div class="photo-thumb">📷</div>
+                    </div>
+                    <div class="btn-primary" style="padding: 8px 0; background:#1f5e8a;">+ ADICIONAR FOTOS</div>
+                </div>
+                <div class="screen-label">6 · Fotos</div>
+            </div>
+
+            <!-- ========== TELA 7: Resumo Parcial ========== -->
+            <div class="phone-mock">
+                <div class="app-header"><span class="title">📋 RESUMO</span><span class="badge-azul">parcial</span></div>
+                <div class="screen-content">
+                    <div class="card-material"><span class="flex-between"><span>Tachas</span><span>24 un</span></span></div>
+                    <div class="card-material"><span class="flex-between"><span>Tachões</span><span>8 un</span></span></div>
+                    <div class="card-material"><span class="flex-between"><span>Cola</span><span>12.5 kg</span></span></div>
+                    <div class="btn-primary btn-green" style="padding: 10px 0;">FINALIZAR SERVIÇO</div>
+                </div>
+                <div class="screen-label">7 · Resumo</div>
+            </div>
+
+            <!-- ========== TELA 8: Gestão de Estoque ========== -->
+            <div class="phone-mock">
+                <div class="app-header"><span class="title">📦 ESTOQUE</span><span class="badge-azul">disp.</span></div>
+                <div class="screen-content">
+                    <div><span class="flex-between"><span>Tachas</span><span>320</span></span><div class="progress-bar"><div class="progress-fill" style="width:80%;"></div></div></div>
+                    <div><span class="flex-between"><span>Tachões</span><span>145</span></span><div class="progress-bar"><div class="progress-fill" style="width:40%;"></div></div></div>
+                    <div><span class="flex-between"><span>Cola (kg)</span><span>78</span></span><div class="progress-bar"><div class="progress-fill" style="width:60%;"></div></div></div>
+                    <div><span class="flex-between"><span>Asfalto (kg)</span><span>210</span></span><div class="progress-bar"><div class="progress-fill" style="width:90%;"></div></div></div>
+                </div>
+                <div class="screen-label">8 · Estoque</div>
+            </div>
+
+            <!-- ========== TELA 9: Serviços Salvos ========== -->
+            <div class="phone-mock">
+                <div class="app-header"><span class="title">📂 HISTÓRICO</span><span class="badge-azul">salvos</span></div>
+                <div class="screen-content">
+                    <div style="background:#f2f6fc; border-radius:40px; padding:4px 12px; font-size:10px;">🔍 pesquisar...</div>
+                    <div class="card-material" style="padding:6px 10px;"><span class="flex-between"><span>BR-101 · 12/03</span><span style="background:#2b7a4b; color:white; padding:0 8px; border-radius:30px; font-size:8px;">Concluído</span></span></div>
+                    <div class="card-material" style="padding:6px 10px;"><span class="flex-between"><span>BR-116 · 10/03</span><span style="background:#2b7a4b; color:white; padding:0 8px; border-radius:30px; font-size:8px;">Concluído</span></span></div>
+                    <div class="card-material" style="padding:6px 10px;"><span class="flex-between"><span>BR-040 · 08/03</span><span style="background:#f5b342; padding:0 8px; border-radius:30px; font-size:8px;">Em andamento</span></span></div>
+                </div>
+                <div class="screen-label">9 · Histórico</div>
+            </div>
+
+            <!-- ========== TELA 10: Relatório em PDF ========== -->
+            <div class="phone-mock">
+                <div class="app-header"><span class="title">📄 RELATÓRIO</span><span class="badge-azul">PDF</span></div>
+                <div class="screen-content">
+                    <div style="background:#f2f7fc; border-radius:12px; padding:8px;">
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; font-size:8px; font-weight:600;">
+                            <span>Material</span><span>Qtd</span>
+                            <span>Tachas</span><span>24</span>
+                            <span>Cola</span><span>12.5kg</span>
+                        </div>
+                    </div>
+                    <div style="background:#e3edf5; height:32px; border-radius:30px; display:flex; align-items:center; justify-content:center; font-size:9px;">📊 mapa de trajeto</div>
+                    <div class="btn-primary" style="padding:6px 0; background:#1f5e8a;">📎 GERAR PDF</div>
+                </div>
+                <div class="screen-label">10 · Relatório</div>
+            </div>
+
+            <!-- ========== TELA 11: Compartilhamento ========== -->
+            <div class="phone-mock">
+                <div class="app-header"><span class="title">📤 COMPARTILHAR</span><span class="badge-azul">enviar</span></div>
+                <div class="screen-content">
+                    <div class="btn-primary" style="background:#25D366; padding:14px 0; font-size:13px;">📱 ENVIAR POR WHATSAPP</div>
+                    <div class="btn-primary" style="background:#1A73E8; padding:14px 0; font-size:13px;">✉️ ENVIAR POR E-MAIL</div>
+                    <div style="display:flex; gap:6px; justify-content:center; margin-top:4px;">
+                        <span class="icon-placeholder"></span><span class="icon-placeholder"></span><span class="icon-placeholder"></span>
+                    </div>
+                </div>
+                <div class="screen-label">11 · Compartilhar</div>
+            </div>
+
+            <!-- ========== TELA 12: Configurações ========== -->
+            <div class="phone-mock">
+                <div class="app-header"><span class="title">⚙️ CONFIG</span><span class="badge-azul">app</span></div>
+                <div class="screen-content">
+                    <div><span class="text-small">Empresa</span><div style="background:#f2f6fc; border-radius:40px; padding:6px 12px; font-size:10px;">GM Manutenção</div></div>
+                    <div><span class="text-small">Contato</span><div style="background:#f2f6fc; border-radius:40px; padding:6px 12px; font-size:10px;">(11) 99999-8888</div></div>
+                    <div><span class="text-small">Logo</span><div style="background:#f2f6fc; border-radius:40px; padding:6px 12px; font-size:10px;">logo_gm.png</div></div>
+                    <div class="flex-between"><span class="text-small">Materiais</span><span style="background:#dbe1e9; border-radius:30px; padding:0 8px; font-size:9px;">editar</span></div>
+                    <div class="btn-primary btn-outline" style="padding:6px 0; background:transparent;">💾 Backup</div>
+                </div>
+                <div class="screen-label">12 · Config</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
